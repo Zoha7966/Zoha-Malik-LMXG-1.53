@@ -37,10 +37,6 @@ env/
 .DS_Store
 Thumbs.db
 
-# Output data files (keep source code only in repo)
-ai_news_data.json
-ai_news_*.csv
-*.csv
 
 # Logs
 *.log
