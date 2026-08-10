@@ -1,0 +1,18 @@
+{
+  "model_type": "linear_svc",
+  "classes": [
+    "Business",
+    "Energy",
+    "Health",
+    "Markets",
+    "Politics",
+    "Technology"
+  ],
+  "val_macro_f1": 0.8057117007205671,
+  "val_accuracy": 0.8494152046783626,
+  "test_macro_f1": 0.8338045716901976,
+  "test_accuracy": 0.8552631578947368,
+  "n_train": 3190,
+  "n_val": 684,
+  "n_test": 684
+}
