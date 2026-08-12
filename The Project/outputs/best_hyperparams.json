@@ -1,0 +1,32 @@
+{
+  "XGBoost": {
+    "params": {
+      "colsample_bytree": 0.9812236474710556,
+      "gamma": 0.12589114791268208,
+      "learning_rate": 0.13431212647309637,
+      "max_depth": 3,
+      "min_child_weight": 5,
+      "n_estimators": 262,
+      "subsample": 0.9990961940195767
+    },
+    "groupkfold_accuracy": 0.87219591367296
+  },
+  "SVM": {
+    "params": {
+      "C": 29.720728443102125,
+      "gamma": 0.024225206359998863,
+      "kernel": "rbf"
+    },
+    "groupkfold_accuracy": 0.8670080529510837
+  },
+  "Random_Forest": {
+    "params": {
+      "max_depth": 24,
+      "max_features": "sqrt",
+      "min_samples_leaf": 1,
+      "min_samples_split": 4,
+      "n_estimators": 508
+    },
+    "groupkfold_accuracy": 0.7790937609225124
+  }
+}

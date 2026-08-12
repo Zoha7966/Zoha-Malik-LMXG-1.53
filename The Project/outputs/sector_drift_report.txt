@@ -1,0 +1,25 @@
+======================================================================
+SECTOR DRIFT / ANOMALY DETECTION REPORT
+======================================================================
+Model: XGBoost | Evaluation: GroupKFold (5-fold, unseen-stock predictions)
+Overall accuracy: 86.3%
+
+Drift threshold: a stock is flagged if >= 50% of its
+snapshots are predicted as a sector OTHER than its official GICS label.
+
+----------------------------------------------------------------------
+FLAGGED DRIFT CANDIDATES (2 stocks)
+----------------------------------------------------------------------
+  CME    | Official: Finance      -> Behaves like: Consumer     (90% of snapshots)
+  ISRG   | Official: Healthcare   -> Behaves like: Consumer     (60% of snapshots)
+
+----------------------------------------------------------------------
+INTERPRETATION
+----------------------------------------------------------------------
+These stocks are officially classified under one GICS sector, but their
+actual price/volume/correlation behavior consistently resembles a
+different sector. This is exactly the kind of early-warning signal
+described in the project proposal: detecting business-model shifts
+or changing risk profiles directly from market data, without waiting
+for an official reclassification.
+======================================================================

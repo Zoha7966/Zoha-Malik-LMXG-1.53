@@ -1,0 +1,9 @@
+massive
+python-dotenv
+pandas
+numpy
+scikit-learn
+xgboost
+shap
+matplotlib
+seaborn

@@ -1,0 +1,17 @@
+============================================================
+FINAL COMPARISON SUMMARY (v2, pruned feature set)
+============================================================
+Model                StratifiedKFold    GroupKFold         Gap       
+------------------------------------------------------------
+Random_Forest                   93.8%              80.2%      13.6%
+XGBoost                         97.1%              87.3%       9.8%
+SVM                             96.6%              88.8%       7.8%
+Stacking                        97.1%              88.8%       8.3%
+------------------------------------------------------------
+
+BEFORE vs AFTER (best model each side)
+BEFORE (original, full feats): Stratified=90.9%  GroupKFold=88.3%
+AFTER  (v2, pruned feats):      Stratified=96.6%  GroupKFold=88.8%  (best=SVM)
+Delta (GroupKFold): +0.5%
+
+90%+ target not yet reached: 88.8%
