@@ -204,5 +204,3 @@ Zoha Malik
 LMXG-1.53  
 AI/ML Pre Internship
 ```
-
-**Bas isse overwrite karo.** Ab yeh tumhare `train.py` ke 4,544 samples, 88.1% GroupKFold, 95.1% StratifiedKFold, aur 7.0% gap se match karta hai. Drift section bhi Stacking Ensemble use karne ka dava karta hai (jo tune abhi fix kiya).
