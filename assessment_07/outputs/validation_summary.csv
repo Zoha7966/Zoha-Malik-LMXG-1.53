@@ -1,0 +1,2 @@
+k_selected_by_elbow,silhouette,davies_bouldin,calinski_harabasz,stability_ari,beats_random_uplift,n_rows_final,pct_data_retained,imbalance_ratio
+15,0.27942065928502974,1.2465701567543837,762.9965280013552,0.8094596636746859,0.31485595114555415,4329,100.0,7.483870967741935

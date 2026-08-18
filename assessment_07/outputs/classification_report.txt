@@ -1,0 +1,22 @@
+Best model: Logistic Regression
+5-fold CV accuracy (leakage-free): 85.52%
+Held-out test accuracy: 85.91%
+
+                                                      precision    recall  f1-score   support
+
+     AI Data Centers & Big Tech Infrastructure Deals      0.931     0.931     0.931        29
+        AI Products, Platforms & Technology Launches      0.823     0.836     0.829        61
+             Bank Earnings Beats & Financial Results      0.915     0.860     0.887        50
+                  China Trade Tensions & Geopolitics      0.946     0.930     0.938        57
+ Corporate Offerings, Dividends & Private Placements      0.815     0.815     0.815        81
+  Global Markets, Stock Prices & Commodities (Broad)      0.843     0.869     0.856       335
+Quarterly Earnings Announcements & Financial Reports      0.906     0.762     0.828        63
+        Regulatory Filings & Net Asset Value Notices      0.909     0.769     0.833        26
+            SEC Filings & Insider Share Transactions      0.788     1.000     0.881        26
+           Sector Performance & Daily Stock Movement      0.815     0.846     0.830        26
+ Shareholder Legal Actions & Investor Investigations      0.882     0.789     0.833        19
+Trump Administration, Government & Policy Statements      0.872     0.882     0.877        93
+
+                                            accuracy                          0.859       866
+                                           macro avg      0.870     0.857     0.862       866
+                                        weighted avg      0.861     0.859     0.859       866

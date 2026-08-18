@@ -1,0 +1,7 @@
+metric,value
+consensus_silhouette,0.043088252520557584
+consensus_davies_bouldin,3.3529453410337724
+consensus_calinski_harabasz,55.96967998581103
+stability_ari_v2,0.5505285919622614
+stability_ari_v1,0.2989
+uplift_over_random,0.05066555623011525

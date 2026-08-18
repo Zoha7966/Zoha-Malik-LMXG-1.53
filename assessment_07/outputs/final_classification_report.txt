@@ -1,0 +1,15 @@
+Best model: XGBoost
+5-fold CV accuracy: 94.69%
+Held-out test accuracy: 94.59%
+
+                                                       precision    recall  f1-score   support
+
+                   China Trade Tensions & Geopolitics      0.960     0.873     0.914        55
+       General Business, Markets, AI & Corporate News      0.945     0.980     0.963       512
+ Quarterly Earnings Announcements & Financial Reports      0.983     0.922     0.952        64
+Regulatory Filings, Shareholder Actions & SEC Notices      0.940     0.825     0.879        57
+ Trump Administration, Government & Policy Statements      0.918     0.886     0.902        88
+
+                                             accuracy                          0.946       776
+                                            macro avg      0.949     0.897     0.922       776
+                                         weighted avg      0.946     0.946     0.945       776

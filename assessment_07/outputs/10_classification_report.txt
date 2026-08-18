@@ -1,0 +1,28 @@
+Best model: Logistic Regression
+CV accuracy: 96.30%
+Test accuracy: 96.30%
+
+                                                                           precision    recall  f1-score   support
+
+                             Ai Powered, Launches Ai, Agentic & Ai Driven      0.947     0.973     0.960        37
+Announces Strategic, Announces October, Metals Announces & Reit Announces      0.939     1.000     0.969        31
+                            Axis Bank, Rbl Bank, New Bank & Deutsche Bank      1.000     1.000     1.000        25
+                                      China Rare, Stand, Port Fees & Cook      1.000     0.893     0.943        28
+                       Data Talk, Data Center, Aligned Data & Higher Data      1.000     0.917     0.957        24
+                          Factset, Profit Beats, Gaap Eps & Beats Revenue      0.898     0.978     0.936        45
+                           Faruqi, Bessent Says, Ceo Says & Claims Behalf      0.952     0.976     0.964        41
+Financial Results, Quarter Financial, Announce Quarter & Results November      0.903     0.933     0.918        30
+                                              Gold, Year, Global & Shares      0.986     0.951     0.968       366
+        Higher Wednesday, Wednesday Outperforms, Stocks Buy & Tech Stocks      0.967     1.000     0.983        29
+               Job Market, Money Market, Market Crash & Market Leadership      1.000     1.000     1.000        18
+     Million Registered, Usd Million, Million Investment & Raises Million      0.967     1.000     0.983        29
+                             Net Asset, Asset Value, Reg Hsbc & Hsbc Etfs      1.000     0.952     0.976        21
+                                 Novo, Nordisk, Omeros & Canada Threatens      0.905     0.950     0.927        40
+                        Preferred Stock, Stock Markets, Amd Stock & Oswal      1.000     0.958     0.979        24
+                   Transaction Shares, Group Plc, Plc Form & Reg Jpmorgan      0.955     1.000     0.977        21
+         Trump Says, Trump Threatens, Trump Administration & Blocks Trump      0.862     1.000     0.926        25
+                                  York, New Research, Compact & New Cyber      0.941     1.000     0.970        32
+
+                                                                 accuracy                          0.963       866
+                                                                macro avg      0.957     0.971     0.963       866
+                                                             weighted avg      0.965     0.963     0.963       866

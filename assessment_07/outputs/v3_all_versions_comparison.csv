@@ -1,0 +1,4 @@
+version,silhouette,davies_bouldin,stability_ari,n_clusters
+"v1 (single GMM, 100-dim SVD)",0.0484,4.3599,0.2989,11
+"v2 (consensus+split, 100-dim SVD)",0.057,4.2158,0.5505,15
+"v3 (consensus, 10-dim SVD)",0.2694474964695214,1.2354566304363455,0.8211306394756716,15

@@ -1,0 +1,2 @@
+winning_model,svd_components,k_clusters,silhouette_raw,davies_bouldin_raw,calinski_harabasz_raw,stability_ari,beats_random_uplift,classifier_probe_cv_accuracy,n_rows_final,pct_data_retained
+KMeans,200,18,0.04425848711623854,4.195831117329211,33.92254156588089,,0.05236664850142703,0.9630399630399631,4329,100.0
