@@ -1,0 +1,149 @@
+<svg viewBox="0 0 1000 1500" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="1500" fill="#ffffff"/>
+
+  <text x="500" y="36" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">News → Market Impact: Technical Pipeline</text>
+  <text x="500" y="58" text-anchor="middle" font-size="13" fill="#64748b">scraper.py / candidates_lib.py  →  event_model.py  →  dashboard.py / generate_report.py</text>
+
+  <!-- N1 Raw data -->
+  <rect x="330" y="80" width="340" height="66" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="500" y="105" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">1. Raw News Ingestion</text>
+  <text x="500" y="125" text-anchor="middle" font-size="11.5" fill="#334155">scraper.py  +  candidates_lib.py (GDELT DOC 2.0, 263k URLs)</text>
+  <text x="500" y="140" text-anchor="middle" font-size="11" fill="#64748b">real publish timestamps, 3.8x more company rows</text>
+
+  <line x1="500" y1="146" x2="500" y2="172" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- N2 Cleaning -->
+  <rect x="330" y="172" width="340" height="66" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="500" y="197" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">2. Cleaning &amp; Deduplication</text>
+  <text x="500" y="217" text-anchor="middle" font-size="11.5" fill="#334155">pipeline_lib.py — drop index/homepage pages, dedup url then (source, title)</text>
+  <text x="500" y="230" text-anchor="middle" font-size="11" fill="#64748b">assigns article_id</text>
+
+  <line x1="500" y1="238" x2="500" y2="264" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- N3 Attribution -->
+  <rect x="330" y="264" width="340" height="66" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="500" y="289" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">3. Company Attribution</text>
+  <text x="500" y="309" text-anchor="middle" font-size="11.5" fill="#334155">assign_target() — company named in title → ticker, else SPY</text>
+  <text x="500" y="322" text-anchor="middle" font-size="11" fill="#64748b">finance-cue guard for 12 ambiguous names</text>
+
+  <line x1="500" y1="330" x2="500" y2="356" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- N4 Time alignment -->
+  <rect x="330" y="356" width="340" height="66" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="500" y="381" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">4. Time Alignment</text>
+  <text x="500" y="401" text-anchor="middle" font-size="11.5" fill="#334155">NY session mapping — pre_market / intraday / after_hours</text>
+  <text x="500" y="414" text-anchor="middle" font-size="11" fill="#64748b">after 16:00 close rolls to the NEXT session</text>
+
+  <line x1="500" y1="422" x2="500" y2="448" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- N5 OHLCV -->
+  <rect x="330" y="448" width="340" height="66" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="500" y="473" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">5. Market Data (OHLCV)</text>
+  <text x="500" y="493" text-anchor="middle" font-size="11.5" fill="#334155">ohlcv_loader.py / fetch_ohlcv.py — 70 tickers, daily bars</text>
+  <text x="500" y="506" text-anchor="middle" font-size="11" fill="#64748b">stored as Parquet, not CSV</text>
+
+  <!-- fork -->
+  <line x1="500" y1="514" x2="500" y2="536" stroke="#475569" stroke-width="1.5"/>
+  <line x1="180" y1="536" x2="820" y2="536" stroke="#475569" stroke-width="1.5"/>
+  <line x1="180" y1="536" x2="180" y2="560" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="820" y1="536" x2="820" y2="560" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="180" y="552" text-anchor="middle" font-size="10.5" fill="#94a3b8" font-style="italic">market side</text>
+  <text x="820" y="552" text-anchor="middle" font-size="10.5" fill="#94a3b8" font-style="italic">text side</text>
+
+  <!-- Left branch: market features -->
+  <rect x="30" y="560" width="300" height="80" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="180" y="583" text-anchor="middle" font-size="14" font-weight="700" fill="#115e59">6a. Market Context Features</text>
+  <text x="180" y="602" text-anchor="middle" font-size="11" fill="#334155">feature_engineering.py — trailing vol/ret, beta,</text>
+  <text x="180" y="616" text-anchor="middle" font-size="11" fill="#334155">52-wk position, ticker history — all .shift(1)</text>
+  <text x="180" y="632" text-anchor="middle" font-size="10.5" fill="#0d9488" font-weight="600">biggest single lever: F1 0.500→0.546</text>
+
+  <line x1="180" y1="640" x2="180" y2="666" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="30" y="666" width="300" height="80" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="180" y="689" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">6b. Unsupervised Labeling</text>
+  <text x="180" y="708" text-anchor="middle" font-size="11" fill="#334155">clustering_labels.py — KMeans(k=3) on abnormal</text>
+  <text x="180" y="722" text-anchor="middle" font-size="11" fill="#334155">return, per regime → Crash / Neutral / Spike</text>
+  <text x="180" y="738" text-anchor="middle" font-size="10.5" fill="#92400e" font-weight="600">true Crash 96.4% negative, Spike 98.5% positive</text>
+
+  <!-- Right branch: text features -->
+  <rect x="670" y="560" width="300" height="80" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="820" y="583" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">6c. Text Vectorization</text>
+  <text x="820" y="602" text-anchor="middle" font-size="11" fill="#334155">TF-IDF title (40k) + body (60k), 1-2 grams,</text>
+  <text x="820" y="616" text-anchor="middle" font-size="11" fill="#334155">separate vectorizers → TruncatedSVD (200)</text>
+  <text x="820" y="632" text-anchor="middle" font-size="10.5" fill="#7c3aed" font-weight="600">LSA compression for the tree model</text>
+
+  <line x1="820" y1="640" x2="820" y2="666" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="670" y="666" width="300" height="80" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="820" y="689" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">6d. FinBERT Sentiment</text>
+  <text x="820" y="708" text-anchor="middle" font-size="11" fill="#334155">semantic_features.py (optional, cached)</text>
+  <text x="820" y="722" text-anchor="middle" font-size="11" fill="#334155">per-event sentiment score</text>
+  <text x="820" y="738" text-anchor="middle" font-size="10.5" fill="#7c3aed" font-weight="600">Crash recall 15%→33%, Spike recall 39%→58%</text>
+
+  <!-- merge -->
+  <line x1="180" y1="746" x2="180" y2="780" stroke="#475569" stroke-width="1.5"/>
+  <line x1="820" y1="746" x2="820" y2="780" stroke="#475569" stroke-width="1.5"/>
+  <line x1="180" y1="780" x2="820" y2="780" stroke="#475569" stroke-width="1.5"/>
+  <line x1="500" y1="780" x2="500" y2="806" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- N Feature union -->
+  <rect x="330" y="806" width="340" height="66" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="500" y="831" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">7. Feature Union</text>
+  <text x="500" y="851" text-anchor="middle" font-size="11.5" fill="#334155">sparse TF-IDF/SVD + dense numeric (22 feats) + one-hot categorical</text>
+  <text x="500" y="864" text-anchor="middle" font-size="11" fill="#64748b">EventFeatures class, event_model.py</text>
+
+  <line x1="500" y1="872" x2="500" y2="898" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- N Model -->
+  <rect x="310" y="898" width="380" height="80" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="500" y="923" text-anchor="middle" font-size="15" font-weight="700" fill="#312e81">8. Ensemble Model Training</text>
+  <text x="500" y="943" text-anchor="middle" font-size="11.5" fill="#334155">soft-vote: LogisticRegression (65%, sparse text)</text>
+  <text x="500" y="958" text-anchor="middle" font-size="11.5" fill="#334155">+ HistGradientBoosting (35%, dense SVD+numeric)</text>
+  <text x="500" y="972" text-anchor="middle" font-size="10.5" fill="#4f46e5" font-weight="600">class Ensemble — event_model.py</text>
+
+  <line x1="500" y1="978" x2="500" y2="1004" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- N Evaluation -->
+  <rect x="310" y="1004" width="380" height="80" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="500" y="1029" text-anchor="middle" font-size="15" font-weight="700" fill="#881337">9. Evaluation</text>
+  <text x="500" y="1049" text-anchor="middle" font-size="11.5" fill="#334155">expanding-window CV (4 folds, no leakage)</text>
+  <text x="500" y="1064" text-anchor="middle" font-size="11.5" fill="#334155">+ locked holdout (last 75 days, read-logged)</text>
+  <text x="500" y="1078" text-anchor="middle" font-size="10.5" fill="#e11d48" font-weight="600">holdout macro-F1 0.535, 95% CI [0.483, 0.586]</text>
+
+  <line x1="500" y1="1084" x2="500" y2="1110" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- N Calibration -->
+  <rect x="310" y="1110" width="380" height="80" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="500" y="1135" text-anchor="middle" font-size="15" font-weight="700" fill="#164e63">10. Calibration &amp; Decision Rule</text>
+  <text x="500" y="1155" text-anchor="middle" font-size="11.5" fill="#334155">temperature scaling (T=1.237, matches confidence</text>
+  <text x="500" y="1170" text-anchor="middle" font-size="11.5" fill="#334155">to hit-rate) + optional prior-corrected argmax (α=0.35)</text>
+  <text x="500" y="1184" text-anchor="middle" font-size="10.5" fill="#0891b2" font-weight="600">90-100% confident → right 97.8% of the time</text>
+
+  <line x1="500" y1="1190" x2="500" y2="1216" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- N Serving -->
+  <rect x="270" y="1216" width="460" height="112" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="500" y="1241" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">11. Serving</text>
+  <line x1="290" y1="1252" x2="710" y2="1252" stroke="#bbf7d0" stroke-width="1"/>
+
+  <rect x="290" y="1262" width="130" height="52" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1"/>
+  <text x="355" y="1284" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">dashboard.py</text>
+  <text x="355" y="1300" text-anchor="middle" font-size="10" fill="#475569">live web UI</text>
+
+  <rect x="435" y="1262" width="130" height="52" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1"/>
+  <text x="500" y="1284" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">generate_report.py</text>
+  <text x="500" y="1300" text-anchor="middle" font-size="10" fill="#475569">CLI report</text>
+
+  <rect x="580" y="1262" width="130" height="52" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1"/>
+  <text x="645" y="1284" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">summarize.py</text>
+  <text x="645" y="1300" text-anchor="middle" font-size="10" fill="#475569">extractive summary</text>
+
+  <text x="500" y="1370" text-anchor="middle" font-size="11" fill="#94a3b8">explain() / predict_news() — one shared code path, so the UI and CLI never disagree</text>
+</svg>

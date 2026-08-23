@@ -1,0 +1,55 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# CORE — required to build the dataset, train the model, and run the dashboard.
+# This is the whole light path: CPU only, no GPU, ~120 MB of wheels.
+#     pip install -r requirements.txt
+# ─────────────────────────────────────────────────────────────────────────────
+pandas>=2.0
+numpy>=1.24
+scipy>=1.11              # scipy.sparse hstack/csr_matrix for the TF-IDF matrix
+scikit-learn>=1.3        # TF-IDF, LogisticRegression, HistGradientBoosting, KMeans, SVD
+joblib>=1.3              # saves artifacts/event_model.joblib
+pyarrow>=14.0            # Parquet for OHLCV
+python-dotenv>=1.0       # reads the API key from .env
+
+# dashboard.py — already satisfied in most environments, adds no ML weight
+fastapi>=0.110
+uvicorn>=0.27
+pydantic>=2.0
+
+# gather_more_news.py / scraper.py
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.0
+
+# notebook deliverable
+jupyter>=1.0
+matplotlib>=3.8
+
+# ─────────────────────────────────────────────────────────────────────────────
+# OPTIONAL — every one of these is imported lazily, inside the function that
+# needs it, so the core pipeline runs without them. Install only what you want.
+#
+# pandas_market_calendars   exact NYSE session calendar (pipeline_lib falls back
+#                           to a weekday+holiday approximation without it).
+#                           NOT installed here — the fallback is in use.
+# xgboost                   extra candidate in train_classifier's model search.
+#                           NOT used by the production model — event_model.py
+#                           uses sklearn's HistGradientBoostingClassifier, which
+#                           measured the same and needs no extra install.
+# transformers + torch      ALREADY INSTALLED here (transformers 5.15.0,
+#     tokenizers            torch 2.13.0+cpu). Used ONLY by summarize.py, for the
+#     safetensors           opt-in abstractive backend (facebook/bart-large-cnn,
+#     tqdm                  ~1.6 GB of weights downloaded on first call). The
+#                           classifier does not touch them, and summarize.py
+#                           defaults to the extractive backend, so you can skip
+#                           these entirely. NOTE: transformers 5.x removed the
+#                           "summarization" pipeline task, so summarize.py drives
+#                           model.generate() directly.
+# sentence-transformers     NOT installed and no longer needed. The embeddings
+# psycopg2-binary           + Postgres path (archive/generate_embeddings.py) was
+# pgvector                  measured and dropped: MiniLM embeddings scored worse
+#                           than TF-IDF + market context on 4,101 events.
+#
+#     pip install pandas_market_calendars xgboost
+#     pip install transformers torch tqdm    # only for abstractive summaries
+# ─────────────────────────────────────────────────────────────────────────────

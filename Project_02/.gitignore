@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+
+# Large scraped/generated datasets
+Project_02/data_scraped/*.csv
+Project_02/data_scraped/filtered_candidates/*.csv
+
+# Logs
+*.log
+
+# Jupyter
+.ipynb_checkpoints/

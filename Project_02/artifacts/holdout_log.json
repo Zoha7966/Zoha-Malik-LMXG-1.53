@@ -1,0 +1,42 @@
+[
+  {
+    "read_at": "2026-08-22T16:21:20",
+    "note": "event_model.py --holdout",
+    "n_dev": 3259,
+    "n_holdout": 909,
+    "holdout_window": [
+      "2026-06-01",
+      "2026-08-13"
+    ],
+    "accuracy": 0.7601760176017601,
+    "accuracy_baseline": 0.7557755775577558,
+    "macro_f1": 0.49411831094672315,
+    "macro_f1_baseline": 0.2869674185463659,
+    "macro_f1_ci95": [
+      0.4517879973950561,
+      0.5373369051879086
+    ],
+    "ensemble_weight": 0.65,
+    "C": 2.0
+  },
+  {
+    "read_at": "2026-08-23T18:50:51",
+    "note": "event_model.py --holdout",
+    "n_dev": 4086,
+    "n_holdout": 1199,
+    "holdout_window": [
+      "2026-06-01",
+      "2026-08-13"
+    ],
+    "accuracy": 0.8682235195996664,
+    "accuracy_baseline": 0.8757297748123436,
+    "macro_f1": 0.5354026797736781,
+    "macro_f1_baseline": 0.31124944419742107,
+    "macro_f1_ci95": [
+      0.4828330064010066,
+      0.586158614471607
+    ],
+    "ensemble_weight": 0.65,
+    "C": 2.0
+  }
+]
